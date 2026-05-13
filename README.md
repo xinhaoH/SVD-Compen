@@ -25,7 +25,7 @@
 ## Installation
 
 ```bash
-pip install torch transformers datasets lm-eval tqdm matplotlib numpy pandas click
+pip install -r requirements.txt
 ```
 
 ## Quick Start
