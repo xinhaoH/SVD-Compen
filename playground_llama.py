@@ -190,47 +190,6 @@ def cli(**kwargs):
             else:
                 desired_ranks[layer_idx][suffix] = (desired_rank, value)
     
-    ###### Uniform rank of each linear layer ######
-    """
-    model_name = model.config._name_or_path.split("/")[-1]
-    if 'opt' in model_name:
-        M = model.config.hidden_size
-        N = model.config.ffn_dim
-        layers_num = model.config.num_hidden_layers
-        target_rate = 0.7
-        mlp_rank = int(M * N * target_rate / (M + N))
-        attn_rank = int(M * M * target_rate / (M + M))
-        config = {"fc1": mlp_rank, "fc2": mlp_rank, 
-                "q_proj": attn_rank,  "k_proj": attn_rank, 
-                "v_proj": attn_rank, "out_proj": attn_rank}
-        desired_ranks = {}
-        for layer_idx in range(layers_num):
-            for suffix in ["fc1", "fc2", "q_proj", "k_proj", "v_proj", "out_proj"]:
-                if f'{layer_idx}' not in desired_ranks.keys():
-                    desired_ranks[f'{layer_idx}'] = {suffix: (config[suffix], None)}
-                else:
-                    desired_ranks[f'{layer_idx}'][suffix] = (config[suffix], None)
-    else:
-        M = model.config.hidden_size
-        N = model.config.intermediate_size
-        K = model.config.hidden_size / (model.config.num_attention_heads / model.config.num_key_value_heads)    # 1024
-        layers_num = model.config.num_hidden_layers
-        target_rate = 0.7
-        mlp_rank = int(M * N * target_rate / (M + N))
-        attn_rank = int(M * M * target_rate / (M + M))
-        attn_rank_k_v = int(K * M * target_rate / (K + M))
-        config = {"gate_proj": mlp_rank, "up_proj": mlp_rank, "down_proj": mlp_rank, 
-                "q_proj": attn_rank,  "k_proj": attn_rank_k_v, 
-                "v_proj": attn_rank_k_v, "o_proj": attn_rank}
-        desired_ranks = {}
-        for layer_idx in range(layers_num):
-            for suffix in ["gate_proj", "up_proj", "down_proj", "q_proj", "k_proj", "v_proj", "o_proj"]:
-                if f'{layer_idx}' not in desired_ranks.keys():
-                    desired_ranks[f'{layer_idx}'] = {suffix: (config[suffix], None)}
-                else:
-                    desired_ranks[f'{layer_idx}'][suffix] = (config[suffix], None)
-    """
-    
     # ###### data whiten & decomposition  ######
     if 'Llama-2-7b' in model_path:
         active_params = model_params = 7000842240
